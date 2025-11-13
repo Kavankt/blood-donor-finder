@@ -1,0 +1,18 @@
+# Python / virtual env
+__pycache__/
+*.pyc
+.vscode/
+env/
+venv/
+
+# SQLite DB and other data (do NOT commit)
+data/
+*.db
+
+# Docker / OS
+*.log
+.DS_Store
+Thumbs.db
+
+# PyCharm
+.idea/

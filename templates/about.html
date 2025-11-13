@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>About - Blood Donor App</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <style>
+    body {
+      font-family:'Segoe UI',sans-serif;
+      background: linear-gradient(to bottom right, #b00000, #ff4d4d, #ffffff);
+      margin:0;padding:40px;color:#fff;
+      background-attachment: fixed;
+    }
+
+    .navbar {
+      display:flex;justify-content:space-between;
+      align-items:center;padding:15px 25px;
+      background:rgba(255,255,255,0.25);
+      border-radius:12px;backdrop-filter:blur(7px);
+      margin-bottom:25px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .container {
+      max-width:700px;margin:auto;
+      background:rgba(255,255,255,0.22);
+      padding:26px;border-radius:12px;
+      backdrop-filter:blur(7px);
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    p { line-height:1.6; }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div>🩸 Blood Donor App</div>
+    <div>
+      <a href="/" style="color:white;text-decoration:none;font-weight:600;margin-right:20px">Home</a>
+      <a href="/search" style="color:white;text-decoration:none;font-weight:600;margin-right:20px">Search Donors</a>
+      <a href="/about" style="color:white;text-decoration:none;font-weight:600">About</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>About This Project</h1>
+    <p>This Blood Donor Finder App connects people in urgent need of blood with nearby donors.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Register as a donor</li>
+      <li>Search by blood group & city</li>
+      <li>Simple, clean UI</li>
+      <li>Lightweight & Dockerized</li>
+    </ul>
+    <p>Built with ❤️ using Flask, SQLite and Docker. Author: KAVAN K T</p>
+  </div>
+
+</body>
+</html>

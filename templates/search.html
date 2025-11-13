@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Search Donors</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #b00000, #ff4d4d, #ffffff);
+      margin: 0;
+      padding: 40px;
+      color: #fff;
+      background-attachment: fixed;
+    }
+
+    .navbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 25px;
+      background:rgba(255,255,255,0.25);
+      border-radius:12px;
+      backdrop-filter:blur(7px);
+      margin-bottom:25px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .nav-right a {
+      margin-left:20px;
+      color:#fff;
+      font-weight:600;
+      text-decoration:none;
+    }
+
+    .container {
+      max-width:900px;
+      margin:auto;
+    }
+
+    .search-box {
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+    }
+
+    select, input {
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      font-size:15px;
+      flex:1;
+    }
+
+    button {
+      padding:12px 20px;
+      border:none;
+      border-radius:10px;
+      background:white;
+      color:#b00000;
+      font-weight:700;
+    }
+
+    .donor-card {
+      background:rgba(255,255,255,0.22);
+      backdrop-filter: blur(7px);
+      padding:20px;
+      border-radius:12px;
+      margin-bottom:15px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div>🩸 Blood Donor App</div>
+    <div class="nav-right">
+      <a href="/">Home</a>
+      <a href="/search">Search Donors</a>
+      <a href="/about">About</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>🔍 Search Donors</h1>
+
+    <div class="search-box">
+      <select id="blood">
+        <option value="">Blood Group</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option>
+        <option>O+</option><option>O-</option>
+      </select>
+
+      <input id="city" placeholder="City (optional)">
+      <button onclick="searchDonors()">Search</button>
+    </div>
+
+    <div id="donor-list"></div>
+  </div>
+
+  <script>
+    async function searchDonors() {
+      const blood = document.getElementById('blood').value;
+      const city = document.getElementById('city').value;
+
+      if(!blood){ alert("Select a blood group"); return; }
+
+      const res = await fetch(`/donors?blood=${blood}&city=${city}`);
+      const data = await res.json();
+
+      const list = document.getElementById("donor-list");
+      list.innerHTML = "";
+
+      if(data.count === 0){
+        list.innerHTML = "<p>No donors found.</p>";
+        return;
+      }
+
+      data.donors.forEach(d=>{
+        list.innerHTML += `
+        <div class="donor-card">
+          <h3>${d.name}</h3>
+          <p><b>Blood Group:</b> ${d.blood_group}</p>
+          <p><b>City:</b> ${d.city}</p>
+          <p><b>Contact:</b> ${d.contact}</p>
+        </div>`;
+      });
+    }
+  </script>
+
+</body>
+</html>

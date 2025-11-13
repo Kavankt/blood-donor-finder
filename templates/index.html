@@ -1,0 +1,147 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Blood Donor Registry</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(to bottom right, #b00000, #ff4d4d, #ffffff);
+      margin: 0;
+      padding: 40px;
+      color: #fff;
+      background-attachment: fixed;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(7px);
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .nav-left {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav-right a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 20px;
+    }
+
+    .nav-right a:hover {
+      text-decoration: underline;
+    }
+
+    /* FORM CONTAINER */
+    .container {
+      max-width: 550px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 28px;
+      border-radius: 15px;
+      backdrop-filter: blur(7px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 26px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 12px;
+      display: block;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      outline: none;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      background: white;
+      color: #b00000;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ffe5e5;
+    }
+
+    .credit {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div class="nav-left">🩸 Blood Donor App</div>
+    <div class="nav-right">
+      <a href="/">Home</a>
+      <a href="/search">Search Donors</a>
+      <a href="/about">About</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Register as Donor</h1>
+
+    <form method="post" action="/donors">
+      <label>Name</label>
+      <input name="name" required />
+
+      <label>Blood Group</label>
+      <select name="blood_group" required>
+        {% for bg in blood_groups %}
+        <option value="{{ bg }}">{{ bg }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Contact</label>
+      <input name="contact" required />
+
+      <label>City</label>
+      <input name="city" required />
+
+      <label>Notes (optional)</label>
+      <textarea name="notes"></textarea>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="credit">❤️ Built using Flask + Docker</div>
+  </div>
+
+</body>
+</html>
